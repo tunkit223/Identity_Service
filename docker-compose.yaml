@@ -1,0 +1,24 @@
+services:
+  # The name of the service, which acts as the hostname for your application
+  mysql-db:
+    # Use the official MySQL image
+    image: mysql:8.0
+    # Map the container's standard MySQL port (3306) to the host's port (3306).
+    # This allows you to connect directly from your host machine (e.g., for management tools).
+    ports:
+      - "3306:3306"
+    # Restart the container if it stops for any reason
+    restart: always
+    # Environment variables for MySQL configuration
+    environment:
+      # Set the root password as specified in your application.yml
+      MYSQL_ROOT_PASSWORD: root
+      # Create the database specified in your application.yml upon startup
+      MYSQL_DATABASE: identity-service
+    # Persist the data in a volume on the host machine
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+# Define the volume to persist data
+volumes:
+  mysql_data:
