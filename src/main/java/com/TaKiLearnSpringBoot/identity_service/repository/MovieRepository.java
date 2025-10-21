@@ -1,4 +1,10 @@
 package com.TaKiLearnSpringBoot.identity_service.repository;
 
-public interface MovieRepository {
+import com.TaKiLearnSpringBoot.identity_service.entity.Movie;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MovieRepository extends JpaRepository<Movie,String> {
+    default boolean canConnect() {
+        return true;
+    }
 }

@@ -1,4 +1,6 @@
 package com.TaKiLearnSpringBoot.identity_service.repository;
 
-public interface BookingRepository {
-}
+import com.TaKiLearnSpringBoot.identity_service.entity.Booking;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface BookingRepository extends JpaRepository<Booking, String> {}
