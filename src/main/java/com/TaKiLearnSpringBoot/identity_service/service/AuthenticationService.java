@@ -63,7 +63,7 @@ public class AuthenticationService {
         try {
             verifyToken(token, false);
 
-        } catch (AppException ex){
+        } catch (Exception ex){
             isValid = false;
         }
         return IntrospectResponse.builder()
@@ -156,7 +156,7 @@ public class AuthenticationService {
     }
 
     private String generateToken(User user){
-        JWSHeader header = new JWSHeader(JWSAlgorithm.HS512);
+        JWSHeader header = new JWSHeader(JWSAlgorithm.HS256);
 
         JWTClaimsSet jwtClaimsSet = new JWTClaimsSet.Builder()
                 .subject(user.getUserName())
